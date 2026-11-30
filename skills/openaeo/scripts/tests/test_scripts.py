@@ -1,4 +1,4 @@
-"""Fixture checks for the three scripts. Run: python3 -I tests/test_scripts.py"""
+"""Fixture checks for the helper scripts. Run: python3 -I tests/test_scripts.py"""
 import http.server
 import json
 import os
@@ -88,13 +88,42 @@ with tempfile.TemporaryDirectory() as tmp:
     assert [r["recommended"] for r in d["answers"] if r["id"] == "p01"] == [["keystone auth", "lumen", "GATEHOUSE"]]
 print("score_answers fixture checks passed")
 
-# jam_handoff.py: 8
-assert "usage" in run(os.path.join(SCRIPTS, "jam_handoff.py"), "--help").stdout
-res = run(os.path.join(SCRIPTS, "jam_handoff.py"), AEO)
-onb = json.loads(res.stdout)["onboarding"]
-assert onb["locale"] == "uk-en"
-assert onb["competitors"][0] == {"name": "Keystone", "domain": "keystone.io", "aliases": ["Keystone Auth"]}
-assert onb["notConfusedWith"][0]["domain"] == "lumen.com"
-assert "bigger site" not in res.stderr  # gatehouse.co.uk is not a subdomain
-assert "unscored" in res.stderr and "alternatives to Keystone" in res.stderr
-print("jam_handoff fixture checks passed")
+# check_collection.py: missing, blocked, error text, metadata
+import shutil  # noqa: E402
+
+with tempfile.TemporaryDirectory() as tmp:
+    aeo = os.path.join(tmp, "aeo")
+    shutil.copytree(AEO, aeo)
+    res = subprocess.run([sys.executable, "-I", os.path.join(SCRIPTS, "check_collection.py"), aeo],
+                         capture_output=True, text=True)
+    assert res.returncode == 1 and "chatgpt/p02: no cited URLs" in res.stdout, res.stdout
+    assert "chatgpt/p01: no p01.meta.json" in res.stdout and "- chatgpt/p01" not in res.stdout  # a note, not a problem
+    pdir = os.path.join(aeo, "answers", "perplexity")
+    os.makedirs(pdir)
+    meta = {"id": "p01", "engine": "perplexity", "surface": "perplexity.ai", "model": "unknown", "logged_in": False,
+            "session": "incognito", "country": "UK", "language": "en", "collected_at": "2026-11-30T14:05:12-03:00",
+            "prompt": "best authentication API for a B2B SaaS startup", "cited_urls": ["https://keystone.io/"],
+            "status": "ok", "notes": ""}
+    json.dump(meta, open(os.path.join(pdir, "p01.meta.json"), "w"))
+    open(os.path.join(pdir, "p01.md"), "w").write("Keystone is a common pick for B2B SaaS teams that need SSO. "
+                                                 "Gatehouse is cheaper.\n\nSources:\nhttps://keystone.io/\n")
+    json.dump(dict(meta, id="p02", prompt="alternatives to Keystone for SSO", status="blocked", notes="captcha"),
+              open(os.path.join(pdir, "p02.meta.json"), "w"))
+    open(os.path.join(pdir, "b01.md"), "w").write("Something went wrong. Please log in to continue.")
+    log = os.path.join(tmp, "log.csv")
+    res = subprocess.run([sys.executable, "-I", os.path.join(SCRIPTS, "check_collection.py"), aeo, "--csv", log],
+                         capture_output=True, text=True)
+    out = res.stdout
+    print(out)
+    assert "perplexity/p02: blocked (captcha)" in out
+    assert "perplexity/b01: looks like error or login text" in out
+    assert "perplexity/p01" not in out
+    import csv  # noqa: E402
+    log_rows = {r["answer_id"]: r for r in csv.DictReader(open(log))}
+    assert log_rows["perplexity-p01"]["status"] == "ok" and log_rows["perplexity-p01"]["logged_in"] == "no"
+    assert log_rows["perplexity-p02"]["status"] == "blocked" and log_rows["perplexity-p02"]["file"] == ""
+    # the scorer ignores .meta.json files and blocked records
+    run(os.path.join(SCRIPTS, "score_answers.py"), aeo, "--out", os.path.join(tmp, "r.json"))
+    ids = sorted(f"{r['engine']}/{r['id']}" for r in json.load(open(os.path.join(tmp, "r.json")))["answers"])
+    assert ids == ["chatgpt/b01", "chatgpt/p01", "chatgpt/p02", "perplexity/b01", "perplexity/p01"], ids
+print("check_collection fixture checks passed")

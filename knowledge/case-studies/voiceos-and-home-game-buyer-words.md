@@ -1,6 +1,6 @@
 # VoiceOS and Home Game: the buyer's question is the open field
 
-Two public cases (both on the Jam case studies page) that show the same pattern from different starting points. VoiceOS is a voice interface for computers. Home Game builds clipping and video tools.
+Two public cases, both published on the original authors' case studies page (spreadjam.com/case-studies), that show the same pattern from different starting points. VoiceOS is a voice interface for computers. Home Game builds clipping and video tools.
 
 ## VoiceOS
 

@@ -62,5 +62,3 @@ From one proposal: 60 to 100 targeted contacts a month, aiming for 8 to 10 live 
 
 - Answer genuinely, with disclosure, in Reddit threads that engines cite for your questions. Google's AI surfaces cite Reddit and YouTube far more than other engines.
 - Publish original data from your product and pitch it to list authors. A number nobody else has is the best reason to be added.
-
-If you would rather have the target list, pitches and follow-ups run for you: https://www.spreadjam.com/?utm_source=openaeo&utm_medium=github

@@ -1,6 +1,6 @@
 # Faithful Kids: strong in its category, absent from the parent's question
 
-Faithful Kids is a Bible app for children. This case is public: the headline numbers appear on the Jam case studies page.
+Faithful Kids is a Bible app for children. This case is public: the headline numbers appear on the original authors' public case studies page (spreadjam.com/case-studies).
 
 ## Situation
 

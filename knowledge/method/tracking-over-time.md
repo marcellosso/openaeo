@@ -63,5 +63,3 @@ If you automate tracking, check the data, not whether the job said "success". We
 - Put the two scoreboards side by side, with the shipped log next to them.
 
 Template: [templates/rerun-log.csv](templates/rerun-log.csv).
-
-Jam runs this on a schedule: https://www.spreadjam.com/?utm_source=openaeo&utm_medium=github

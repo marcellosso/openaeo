@@ -72,13 +72,17 @@ That has three payoffs:
 
 Don't put a summariser between the raw answer and your analysis. In our own work a summary once dropped two words from a quote and reversed its meaning.
 
+## With a browser agent
+
+An agent that can drive a browser (browser use, computer use) can do the copy and paste for you, in the consumer apps buyers use: a fresh chat per prompt, the exact prompt text, wait for the full answer, save it verbatim with its cited URLs, and keep a small record of engine, session, model, date and country next to each file. It must stop at logins, captchas and 2FA and hand over to a person, pace itself politely, and record a blocked prompt as missing rather than invent an answer. Step-by-step: [skills/openaeo/references/browser-collection.md](../../skills/openaeo/references/browser-collection.md).
+
 ## By hand
 
-The whole method works with a browser and a folder of text files:
+The fallback, and still the whole method works with a browser and a folder of text files:
 
 1. Make a paste pack: one numbered block per prompt.
 2. Open a temporary chat per engine, paste, wait for the full answer, copy with the copy button, save as `answers/<engine>/<id>.md`.
-3. Note the date and country at the top of each file.
+3. Note the date, country and session (logged in or out, temporary chat) in the log, or in a `<id>.meta.json` next to the answer. Keep metadata out of the answer file itself, so it can't be counted as a mention.
 
 Two engines times 20 prompts is about an hour. That is the real cost of doing it yourself, and the main thing tracking tools save.
 
