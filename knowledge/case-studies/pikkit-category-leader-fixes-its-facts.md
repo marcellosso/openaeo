@@ -1,6 +1,6 @@
 # Pikkit: the category leader that cleaned up its own facts
 
-Pikkit is a sports betting tracker app. This case is public: the numbers below are the same ones published on the Jam case studies page.
+Pikkit is a sports betting tracker app. This case is public: the numbers below are the same ones published on the original authors' public case studies page (spreadjam.com/case-studies).
 
 ## Situation
 

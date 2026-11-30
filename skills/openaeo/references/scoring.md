@@ -30,9 +30,9 @@ Use discovery prompts only (not branded).
 
 Split each by engine, by prompt `type`, and by `words` (category vs buyer).
 
-## The words gap (Jam's main finding)
+## The words gap (usually the main finding)
 
-Compare the recommended rate on `category` prompts with `buyer` prompts. Jam's audits found this gap is usually the biggest finding (see `references/jam-data.md`): brands that win when people use the category's name often vanish when a buyer describes the problem in their own words. Report both numbers side by side.
+Compare the recommended rate on `category` prompts with `buyer` prompts. The upstream authors' published audits found this gap is usually the biggest finding (see `references/field-data.md`): brands that win when people use the category's name often vanish when a buyer describes the problem in their own words. Report both numbers side by side.
 
 ## Why you lost each question
 

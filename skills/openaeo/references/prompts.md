@@ -25,7 +25,7 @@ Use the buyer's words, not the category's. Find them, in this order:
 
 For a different total, keep the same proportions, with at least 1 prompt of each type and at least 2 in category words, so the category vs buyer split means something.
 
-Write each category prompt twice: once in the words the category uses about itself, once in the words a buyer uses. This is how Jam builds its own audits (`references/jam-data.md`): in buyer-words prompts, ban the category's product words. Not "best transactional email API" but "my password reset emails keep going to spam". If the brand shows up for one and not the other, that gap is usually the biggest finding of the audit. Aim for about half of the discovery prompts in buyer words.
+Write each category prompt twice: once in the words the category uses about itself, once in the words a buyer uses. This is how the published audits behind this skill were built (`references/field-data.md`): in buyer-words prompts, ban the category's product words. Not "best transactional email API" but "my password reset emails keep going to spam". If the brand shows up for one and not the other, that gap is usually the biggest finding of the audit. Aim for about half of the discovery prompts in buyer words.
 
 ## Rules
 
